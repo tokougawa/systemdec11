@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems from money problems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#15181f;--ink2:#4a5160;--line:#dfe2e8;--soft:#f5f6f8;
+ --val:#0b5fc4;--expo:#c2410c;--base:#7b3fae;--ok:#0f7b5f;--close:#946200;--no:#b42318;--focus:#0b5fc4}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.m{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;font-size:1.06em;white-space:nowrap}
+.m i,i{font-style:italic}sup,sub{font-size:.68em;line-height:0}
+h1,h2,h3,h4{font-family:"STIX Two Text",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0}
+p{margin:.4em 0 .8em}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header.pg{background:#1c1f26;color:#fff;padding:13px max(3vw,16px)}
+header.pg h1{font-size:22px}header.pg p{margin:3px 0 0;font-size:13.5px;color:#b9c0cf}
+main{max-width:1000px;margin:0 auto;padding:14px max(3vw,16px) 50px}
+.lead{font-size:16.5px;color:var(--ink2);margin:0 0 4px;max-width:70ch}
+.mini{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
+.aside{color:var(--ink2);font-size:15px}
+.defn{background:#f3f7fe;border:1px solid #cfe0f7;border-left:4px solid var(--val);border-radius:12px;padding:11px 15px;margin:12px 0}
+.ck{background:var(--val);color:#fff;border:0;border-radius:8px;padding:9px 15px;font-weight:600;min-height:42px}
+.fb{font-weight:600}.fb.ok{color:var(--ok)}.fb.close{color:var(--close)}.fb.no{color:var(--no)}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.foot button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink2)}
+.foot span{font-size:13.5px;color:var(--ink2)}
+.tn{display:none!important}
+.rep{margin-top:30px;border-top:2px solid var(--line);padding-top:18px}
+.rep h2{font-size:23px;margin-bottom:4px}
+.repname{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.repname input{border:1.5px solid #c3cad6;border-radius:8px;padding:9px 12px;font-size:16px;min-width:230px}
+.repgo{background:#0f7b5f;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:700;min-height:44px}
+.repout{margin-top:12px}
+.repout textarea{width:100%;min-height:270px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+ font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fbfcfd;color:#15181f;resize:vertical}
+.repacts{display:flex;gap:9px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.repacts button{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 15px;font-weight:600;min-height:42px}
+.repcopy{background:var(--val)!important;color:#fff;border-color:var(--val)!important}
+.repmsg{font-weight:600;color:var(--ok);font-size:15px}
+@media print{.rep{break-inside:avoid}}
+@media print{.foot{display:none}.fmdd{break-inside:avoid}.fmdd .fmbody{display:block!important}body{font-size:12.5px}}
+</style></head>
+<body>
+<header class="pg"><h1>Systems from money problems</h1>
+<p>Algebra 1 &middot; 4.3</p></header>
+<main>
+<p class="lead">Each problem gives you two constraints: how <b>many</b> things there are, and how much they are <b>worth</b>. Write both, then solve.</p>
+
+<div class="defn">Start here. A wallet holds only <b>$20</b> and <b>$5</b> bills, worth <b>$100</b> in all. Build it, then add the second constraint: <b>exactly 11 bills</b>.</div>
+<div id="wlHost"></div>
+
+<div id="qs"></div>
+
+<section class="rep"><h2>Finish and hand it in</h2>
+<p class="aside">Type your name, make your report, then copy it into Google Classroom or send it to your teacher.</p>
+<div class="repname"><label for="repName" class="mini" style="margin:0">Your name</label>
+<input type="text" id="repName" autocomplete="name" placeholder="First and last name">
+<button type="button" class="repgo" id="repGo">Make my report</button></div>
+<div class="repout" id="repOut" hidden><textarea id="repText" readonly aria-label="Your report"></textarea>
+<div class="repacts"><button type="button" class="repcopy" id="repCopy">Copy</button>
+<button type="button" id="repPrint">Print / save as PDF</button>
+<span class="repmsg" id="repMsg"></span></div></div></section>
+
+<div class="foot"><button type="button" id="reset">Start over</button>
+<span>Your work saves in this browser.</span></div>
+</main>
+<script>
+/* ===== The money problem: a wallet with two constraints you can manipulate ===== */
+var WLT={bills:11, money:100, a:20, b:5};
+var WL;
+
+var WLCSS=".wl{background:#f4faf6;border:1px solid #cfe7d8;border-radius:16px;padding:14px 16px;margin:12px 0}"
++".wlgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}"
++".wltray{background:#fff;border:1px solid #cfe7d8;border-radius:12px;padding:9px 12px 12px}"
++".wltray .wlb{display:flex;gap:14px;flex-wrap:wrap}"
++".wlb button{background:none;border:0;padding:0;cursor:pointer;transition:transform .12s}"
++".wlb button:hover{transform:translateY(-3px)}.wlb button:active{transform:translateY(1px)}"
++".wlb .fmsvg{width:116px}"
++".wallet2{background:linear-gradient(160deg,#6b4430,#4a2f21);border-radius:14px;padding:10px 13px 8px;margin:10px 0;min-height:112px;box-shadow:inset 0 0 0 3px #3a2418,inset 0 0 0 5px #8a5a3c}"
++".wallet2 .wlh{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f1dcc6;margin:0 0 7px}"
++".wallet2 .wlh em{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;opacity:.85}"
++".wrow2{display:flex;flex-wrap:wrap;align-items:center;min-height:46px;padding-right:18px}"
++".wrow2 button{background:none;border:0;padding:0;margin:0 -30px 5px 0;cursor:pointer;transition:transform .12s}"
++".wrow2 button:hover{transform:translateY(-4px)}"
++".wrow2 .fmsvg{width:96px}"
++".wempty2{color:#d9c3ad;font-size:14px;font-style:italic}"
++".wlc{background:#fff;border:1px solid #cfe7d8;border-radius:10px;padding:9px 13px;margin:8px 0;font:500 17px/1.7 'STIX Two Text',Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}"
++".wlc .lab{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4a5160;display:inline-block;width:58px}"
++".wlc .y{color:#0f7b5f;font-weight:700}.wlc .n{color:#b42318;font-weight:700}"
++".wlc .off{opacity:.45}"
++".wlbar{position:relative;height:22px;background:#e8ece9;border-radius:999px;overflow:hidden;margin:7px 0 2px}"
++".wlbar div{height:100%;width:0;background:#7b3fae;border-radius:999px;transition:width .25s}"
++".wlbar div.ok{background:#0f7b5f}.wlbar div.over{background:#b42318}"
++".wlbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px/1 Inter,system-ui,sans-serif;color:#15181f;text-shadow:0 0 3px #fff}"
++".wlacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}"
++".wlacts button{border-radius:9px;padding:9px 15px;font-weight:700;min-height:42px;border:1px solid #dfe2e8;background:#fff}"
++"#wlSave{background:#0f7b5f;color:#fff;border-color:#0f7b5f}#wlSave:disabled{background:#a9b0ba;border-color:#a9b0ba}"
++"#wlClue{background:#c2410c;color:#fff;border-color:#c2410c}"
++".wltab{width:100%;border-collapse:collapse;background:#fff;font-variant-numeric:tabular-nums}"
++".wltab th,.wltab td{border:1px solid #d5e6dc;padding:6px 8px;text-align:center;font-size:14.5px}"
++".wltab th{background:#e6f3ec;font:600 12px/1.3 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}"
++".wltab tr.hit td{background:#e6f6ee;font-weight:700}"
++".wlmsg{font-weight:600;margin:8px 0 0;min-height:1.4em}.wlmsg.good{color:#0f7b5f}"
++".wl.won{box-shadow:0 0 0 3px #0f7b5f inset}"
++"@media(max-width:820px){.wlgrid{grid-template-columns:1fr}.wrow2 button{margin-right:-22px}}";
+
+var WLHTML='<div class="wl" id="wl"><div class="wlgrid"><div>'
++'<div class="wltray"><p class="mini">Tap a bill to put it in the wallet</p><div class="wlb">'
++'<button type="button" id="wlAdd20" aria-label="Add a $20 bill"></button>'
++'<button type="button" id="wlAdd5" aria-label="Add a $5 bill"></button></div></div>'
++'<div class="wallet2"><p class="wlh">Your wallet <em>&middot; tap a bill to take it out</em></p>'
++'<div class="wrow2" id="wlR20"></div><div class="wrow2" id="wlR5"></div></div>'
++'<div class="wlbar"><div id="wlBar"></div><span id="wlBarT"></span></div>'
++'<div class="wlacts"><button type="button" id="wlSave" disabled>Save this way</button>'
++'<button type="button" id="wlEmpty">Empty the wallet</button>'
++'<button type="button" id="wlClue">Add the second constraint</button></div>'
++'</div><div>'
++'<div class="wlc" id="wlCalc"></div>'
++'<p class="mini">Wallets that make exactly $100</p>'
++'<table class="wltab"><thead><tr><th>$20s</th><th>$5s</th><th>Money</th><th>Bills</th></tr></thead><tbody id="wlTab"></tbody></table>'
++'<p class="wlmsg" id="wlMsg"></p>'
++'</div></div></div>';
+
+function a1Money(){
+ var box=document.getElementById("wl");if(!box)return;
+ WL=ST.misc.wl;if(!WL||!WL.saved)WL=ST.misc.wl={x:0,y:0,saved:[],clue:0};
+ var $i=function(id){return document.getElementById(id);};
+ $i("wlAdd20").innerHTML=FMpic("bill20");
+ $i("wlAdd5").innerHTML=FMpic("bill5");
+ function saved(x,y){return WL.saved.some(function(p){return p[0]===x&&p[1]===y;});}
+ function render(){
+  var x=WL.x,y=WL.y,money=WLT.a*x+WLT.b*y,bills=x+y;
+  var okM=money===WLT.money, okB=bills===WLT.bills, won=WL.clue&&okM&&okB;
+  $i("wlR20").innerHTML=x?Array(x+1).join('<button type="button" data-k="20" aria-label="Take out a $20 bill">'+FMpic("bill20")+'</button>'):'<span class="wempty2">no $20 bills</span>';
+  $i("wlR5").innerHTML=y?Array(y+1).join('<button type="button" data-k="5" aria-label="Take out a $5 bill">'+FMpic("bill5")+'</button>'):'<span class="wempty2">no $5 bills</span>';
+  var c='<div><span class="lab">Money</span> 20<i>x</i> + 5<i>y</i> &nbsp;=&nbsp; 20(<b>'+x+'</b>) + 5(<b>'+y+'</b>) = <b>$'+money+'</b> '
+   +(okM?'<span class="y">&#10004; = $100</span>':'<span class="n">'+(money<100?('$'+(100-money)+' short'):('$'+(money-100)+' over'))+'</span>')+'</div>'
+   +'<div'+(WL.clue?'':' class="off"')+'><span class="lab">Bills</span> <i>x</i> + <i>y</i> &nbsp;=&nbsp; <b>'+x+'</b> + <b>'+y+'</b> = <b>'+bills+'</b> '
+   +(WL.clue?(okB?'<span class="y">&#10004; = 11</span>':'<span class="n">need 11</span>'):'<span style="font-size:14px;font-family:Inter,system-ui,sans-serif">(second constraint not added yet)</span>')+'</div>';
+  $i("wlCalc").innerHTML=c;
+  var bar=$i("wlBar");bar.style.width=Math.min(100,money)+"%";bar.className=okM?"ok":(money>100?"over":"");
+  $i("wlBarT").textContent="$"+money+" of $100";
+  var sv=$i("wlSave");sv.disabled=!(okM&&!saved(x,y));sv.textContent=(okM&&saved(x,y))?"Already saved":"Save this way";
+  $i("wlClue").textContent=WL.clue?"Remove the second constraint":"Add the second constraint";
+  var rows=WL.saved.slice().sort(function(a,b){return a[0]-b[0];});
+  $i("wlTab").innerHTML=rows.length?rows.map(function(p){var hit=WL.clue&&p[0]+p[1]===WLT.bills;
+   return '<tr'+(hit?' class="hit"':'')+'><td>'+p[0]+'</td><td>'+p[1]+'</td><td>$'+(WLT.a*p[0]+WLT.b*p[1])+'</td><td>'+(p[0]+p[1])+(hit?' &#10004;':'')+'</td></tr>';}).join("")
+   :'<tr><td colspan="4" style="color:#4a5160;font-style:italic">nothing saved yet</td></tr>';
+  var k=WL.saved.length,m=$i("wlMsg");
+  m.innerHTML=won?'Both constraints at once: <b>3 twenties and 8 fives</b>. That pair is the solution of the system.'
+   :WL.clue?'Only one of the six ways also has 11 bills. Find it.'
+   :(k===0?'Build exactly $100, then press <b>Save this way</b>. How many different ways are there?'
+    :(k<6?('<b>'+k+'</b> way'+(k>1?'s':'')+' so far — keep looking.')
+         :'<b>All six ways.</b> One equation, six answers. Now add the second constraint.'));
+  m.className="wlmsg"+(won||k>=6?" good":"");
+  box.classList.toggle("won",!!won);
+  save();}
+ $i("wlAdd20").addEventListener("click",function(){if(WL.x<9){WL.x++;render();}});
+ $i("wlAdd5").addEventListener("click",function(){if(WL.y<24){WL.y++;render();}});
+ ["wlR20","wlR5"].forEach(function(id){$i(id).addEventListener("click",function(e){
+   var b=e.target.closest("button");if(!b)return;
+   if(b.getAttribute("data-k")==="20"){if(WL.x>0)WL.x--;}else{if(WL.y>0)WL.y--;}render();});});
+ $i("wlEmpty").addEventListener("click",function(){WL.x=0;WL.y=0;render();});
+ $i("wlSave").addEventListener("click",function(){
+   if(WLT.a*WL.x+WLT.b*WL.y!==WLT.money||saved(WL.x,WL.y))return;
+   WL.saved.push([WL.x,WL.y]);render();});
+ $i("wlClue").addEventListener("click",function(){WL.clue=WL.clue?0:1;render();});
+ render();}
+
+/* ===== "Form the system": wallet-style constraint problems, picture -> two equations ===== */
+function FMmoney(v){return v>=1?("$"+(Math.round(v*100)%100?v.toFixed(2):v.toFixed(0))):("$"+v.toFixed(2));}
+function FMnum(v){var neg=v<0,a=Math.abs(v);
+ return (neg?"&minus;":"")+((Math.round(a*100)%100===0)?a.toFixed(0):String(a.toFixed(2)).replace(/0$/,""));}
+
+function FMbill(v,fill,ink){
+ return '<svg viewBox="0 0 108 50" aria-hidden="true" class="fmsvg">'
+ +'<rect x="2" y="2" width="104" height="46" rx="5" fill="'+fill+'" stroke="'+ink+'" stroke-width="2.5"/>'
+ +'<rect x="7" y="7" width="94" height="36" rx="3" fill="none" stroke="'+ink+'" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>'
+ +'<ellipse cx="54" cy="25" rx="27" ry="15" fill="#fff" stroke="'+ink+'" stroke-width="1.6"/>'
+ +'<text x="54" y="32" text-anchor="middle" font-family="STIX Two Text,Georgia,serif" font-size="19" font-weight="700" fill="'+ink+'">$'+v+'</text>'
+ +'<text x="13" y="17" font-family="Inter,system-ui,sans-serif" font-size="8.5" font-weight="700" fill="'+ink+'">'+v+'</text>'
+ +'<text x="95" y="41" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="8.5" font-weight="700" fill="'+ink+'">'+v+'</text></svg>';}
+
+function FMcoin(lab,r,fill,ink){
+ return '<svg viewBox="0 0 60 60" aria-hidden="true" class="fmsvg fmcoin">'
+ +'<circle cx="30" cy="30" r="'+r+'" fill="'+fill+'" stroke="'+ink+'" stroke-width="2.5"/>'
+ +'<circle cx="30" cy="30" r="'+(r-4)+'" fill="none" stroke="'+ink+'" stroke-width="1" opacity=".5"/>'
+ +'<text x="30" y="'+(30+r*0.3)+'" text-anchor="middle" font-family="STIX Two Text,Georgia,serif" font-size="'+(r*0.75).toFixed(0)+'" font-weight="700" fill="'+ink+'">'+lab+'</text></svg>';}
+
+function FMticket(col,fill){
+ return '<svg viewBox="0 0 108 50" aria-hidden="true" class="fmsvg">'
+ +'<path d="M4 8h100v12a5.5 5.5 0 0 0 0 11v11H4V31a5.5 5.5 0 0 0 0-11z" fill="'+fill+'" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round"/>'
+ +'<path d="M78 10v5M78 19v5M78 28v5M78 37v4" stroke="'+col+'" stroke-width="1.8" stroke-dasharray="3 3"/>'
+ +'<circle cx="34" cy="25" r="9" fill="none" stroke="'+col+'" stroke-width="2"/>'
+ +'<path d="M34 19v12M28 25h12" stroke="'+col+'" stroke-width="2"/></svg>';}
+
+function FMpic(k){
+ if(k==="bill50")return FMbill(50,"#f6e2ec","#8a3b5e");
+ if(k==="bill20")return FMbill(20,"#d8f0e0","#1f6f43");
+ if(k==="bill10")return FMbill(10,"#d6f0f0","#0f6f6f");
+ if(k==="bill5") return FMbill(5, "#e7e2fa","#4b3aa8");
+ if(k==="quarter")return FMcoin("25¢",26,"#dfe3e8","#5c636e");
+ if(k==="dime")   return FMcoin("10¢",19,"#dfe3e8","#5c636e");
+ if(k==="nickel") return FMcoin("5¢", 23,"#dfe3e8","#5c636e");
+ if(k==="tkA")return FMticket("#0b5fc4","#e4eefb");
+ return FMticket("#c2410c","#fdece2");}
+
+var FMQ=[
+ {ex:1, t:"The wallet, written as a system", tag:"worked example",
+  a:{k:"bill20", nm:"$20 bill", v:20, wh:"$20 bills"},
+  b:{k:"bill5",  nm:"$5 bill",  v:5,  wh:"$5 bills"},
+  n:11, tot:100, cl:"Bills in the wallet", vl:"Money in the wallet",
+  story:"The wallet from yesterday. It holds <b>11 bills</b>, and they are worth <b>$100</b> altogether.",
+  note:"Two constraints, so two equations. Neither one on its own pins the wallet down &mdash; together they do."},
+ {ex:1, t:"A jar of coins", tag:"worked example",
+  a:{k:"quarter", nm:"Quarter", v:0.25, wh:"quarters"},
+  b:{k:"dime",    nm:"Dime",    v:0.10, wh:"dimes"},
+  n:15, tot:2.40, cl:"Coins in the jar", vl:"Money in the jar",
+  story:"A jar holds <b>15 coins</b> worth <b>$2.40</b> in all.",
+  note:"Money in cents works just as well: <span class=\"m\">25<i>x</i> + 10<i>y</i> = 240</span> is the same constraint, scaled up a hundred times."},
+
+ {t:"Two kinds of bill", tag:"whole numbers",
+  a:{k:"bill10", nm:"$10 bill", v:10, wh:"$10 bills"},
+  b:{k:"bill5",  nm:"$5 bill",  v:5,  wh:"$5 bills"},
+  n:9, tot:70, cl:"Bills", vl:"Total value",
+  story:"A cash box holds <b>9 bills</b>, all tens and fives, worth <b>$70</b>.",
+  hint:"One $10 bill is worth 10 dollars, so <span class=\"m\"><i>x</i></span> of them are worth <span class=\"m\">10<i>x</i></span> dollars. Now do the same for the fives. The other constraint just counts bills, so nothing multiplies the letters."},
+ {t:"Pocket change", tag:"decimals",
+  a:{k:"dime",   nm:"Dime",   v:0.10, wh:"dimes"},
+  b:{k:"nickel", nm:"Nickel", v:0.05, wh:"nickels"},
+  n:18, tot:1.45, cl:"Coins", vl:"Total value",
+  story:"There are <b>18 coins</b> in a pocket, all dimes and nickels, worth <b>$1.45</b>.",
+  hint:"What is ONE dime worth in dollars? Then what are <span class=\"m\"><i>x</i></span> dimes worth? If decimals bother you, count in cents instead &mdash; 10, 5 and 145 &mdash; and it will still be marked right."},
+ {t:"Concert tickets", tag:"whole numbers",
+  a:{k:"tkA", nm:"Floor seat",   v:45, wh:"floor seats"},
+  b:{k:"tkB", nm:"Balcony seat", v:30, wh:"balcony seats"},
+  n:14, tot:510, cl:"Tickets bought", vl:"Money spent",
+  story:"A group bought <b>14 tickets</b> and spent <b>$510</b>.",
+  hint:"Same shape as the wallet: one constraint counts the tickets, the other adds up what they cost. Price times how many, for each kind."},
+ {t:"The big bills", tag:"whole numbers",
+  a:{k:"bill50", nm:"$50 bill", v:50, wh:"$50 bills"},
+  b:{k:"bill20", nm:"$20 bill", v:20, wh:"$20 bills"},
+  n:7, tot:230, cl:"Bills", vl:"Total value",
+  story:"An envelope holds <b>7 bills</b>, all fifties and twenties, worth <b>$230</b>.",
+  hint:"Careful which number is the count and which is the money. 7 counts bills; 230 counts dollars."}
+];
+
+function FMsolve(q){var x=(q.tot-q.b.v*q.n)/(q.a.v-q.b.v);return {x:Math.round(x*1e6)/1e6,y:Math.round((q.n-x)*1e6)/1e6};}
+function FMprop(got,want){
+ var i,r=null;
+ for(i=0;i<3;i++)if(isNaN(got[i]))return false;
+ for(i=0;i<3;i++){
+  if(Math.abs(want[i])<1e-12){if(Math.abs(got[i])>1e-9)return false;continue;}
+  var k=got[i]/want[i];
+  if(r===null)r=k;else if(Math.abs(k-r)>1e-6*Math.max(1,Math.abs(r)))return false;}
+ return r!==null&&r>1e-9;}
+
+var FMCSS=".fmwrap{display:grid;gap:16px}"
++".fmq{background:#fff;border:1px solid #dfe2e8;border-radius:14px;padding:14px 16px}"
++".fmq.ex{background:#f7f9fc;border-color:#cfdcf0}"
++".fmq.done{border-color:#bfe6d6;background:#fbfffd}"
++".fmtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}"
++".fmnum{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 9px;border-radius:999px;background:#1c1f26;color:#fff;font:700 14px/1 Inter,system-ui,sans-serif;flex:none}"
++".fmq.ex .fmnum{background:#0b5fc4}"
++".fmtop h4{font-size:20px;margin:0}"
++".fmtag{font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 9px;background:#eceef2;color:#4a5160}"
++".fmtag.decimals{background:#fdf0e7;color:#c2410c}.fmtag.workedexample{background:#e4eefb;color:#0b5fc4}"
++".fmpic{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:6px 0 10px}"
++".fmitem{flex:1 1 210px;display:flex;align-items:center;gap:12px;border:1px solid #dfe2e8;border-radius:12px;padding:9px 12px;background:#fcfdff}"
++".fmitem.ia{border-color:#bcd4f2}.fmitem.ib{border-color:#f3cdb4}"
++".fmsvg{width:74px;height:auto;flex:none}.fmcoin{width:52px}"
++".fmnm{display:block;font-weight:700;font-size:15.5px}"
++".fmv{display:block;font-size:14px;color:#4a5160}"
++".fmlet{margin-left:auto;font:italic 700 26px/1 'STIX Two Text',Georgia,serif;flex:none}"
++".fmitem.ia .fmlet{color:#0b5fc4}.fmitem.ib .fmlet{color:#c2410c}"
++".fmplus{align-self:center;font:700 24px/1 'STIX Two Text',Georgia,serif;color:#8a93a2;flex:none}"
++".fmfacts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}"
++".fmfacts div{flex:1 1 150px;background:#f5f6f8;border:1px solid #dfe2e8;border-radius:10px;padding:7px 12px}"
++".fmfacts span{display:block;font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#4a5160}"
++".fmfacts b{font:700 21px/1.2 'STIX Two Text',Georgia,serif}"
++".fmstory{margin:0 0 8px;font-size:16px}"
++".fmdef{background:#f3f7fe;border:1px solid #cfe0f7;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:15.5px}"
++".fmdef .va{color:#0b5fc4;font-weight:700}.fmdef .vb{color:#c2410c;font-weight:700}"
++".fmlbl{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#4a5160;margin:10px 0 6px}"
++".fmrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0;font:600 20px/1 'STIX Two Text',Georgia,serif}"
++".fmrow .rl{font:600 12.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#4a5160;width:112px;flex:none}"
++".fmrow input{width:62px;border:1.5px solid #c3cad6;border-radius:8px;padding:7px 6px;text-align:center;font:600 17px/1 Inter,system-ui,sans-serif;color:#15181f;background:#fffdf7}"
++".fmrow input.ok{border-color:#0f7b5f;background:#eefaf4}.fmrow input.bad{border-color:#b42318;background:#fdeeec}"
++".fmrow i.vx{color:#0b5fc4}.fmrow i.vy{color:#c2410c}"
++".fmsys{font:600 20px/1.9 'STIX Two Text',Georgia,serif;background:#eefaf4;border:1px solid #bfe6d6;border-left:3px solid #0f7b5f;border-radius:10px;padding:9px 14px;margin:6px 0}"
++".fmsys div{white-space:nowrap}"
++".fmwhy{margin:6px 0 0;font-size:15.5px;color:#4a5160}"
++".fmchips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}"
++".fmchip{border:1px dashed #9fbbe0;border-radius:999px;padding:6px 12px;font:500 15px/1 'STIX Two Text',Georgia,serif;background:#f3f7fe}"
++".fmact{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:8px}"
++".fmdd{margin:9px 0 0;border:1px solid #dfe2e8;border-radius:10px;padding:0 12px;background:#fcfcfd}"
++".fmdd>summary{cursor:pointer;font:600 15px/1.4 Inter,system-ui,sans-serif;padding:9px 2px;list-style:none;display:flex;align-items:center;gap:9px}"
++".fmdd>summary::-webkit-details-marker{display:none}"
++".fmdd>summary::before{content:'\\25B8';color:#7b3fae;font-size:14px;display:inline-block;transition:transform .18s}"
++".fmdd[open]>summary::before{transform:rotate(90deg)}"
++".fmdd .fmbody{padding:0 0 11px;font-size:15.5px}"
++".fmol{margin:0 0 12px;padding-left:22px;display:grid;gap:8px;font-size:15.5px}.fmol li{padding-left:3px}"
++"@media(max-width:820px){.fmplus{display:none}.fmrow .rl{width:100%}.fmrow input{width:54px}}"
++"@media print{.fmdd{break-inside:avoid}}";
+
+function FMcard(q,i,no){
+ var A=q.a,B=q.b,ex=!!q.ex,s=FMsolve(q);
+ var S='<div class="fmq'+(ex?" ex":"")+'" id="fmq'+i+'" data-i="'+i+'">'
+ +'<div class="fmtop"><span class="fmnum">'+(ex?"e.g.":no)+'</span><h4>'+q.t+'</h4>'
+ +(q.tag?('<span class="fmtag '+q.tag.replace(/\s/g,"")+'">'+q.tag+'</span>'):'')+'</div>'
+ +'<div class="fmpic">'
+ +'<div class="fmitem ia">'+FMpic(A.k)+'<span><span class="fmnm">'+A.nm+'</span><span class="fmv">worth '+FMmoney(A.v)+'</span></span><span class="fmlet">x</span></div>'
+ +'<div class="fmplus">+</div>'
+ +'<div class="fmitem ib">'+FMpic(B.k)+'<span><span class="fmnm">'+B.nm+'</span><span class="fmv">worth '+FMmoney(B.v)+'</span></span><span class="fmlet">y</span></div>'
+ +'</div>'
+ +'<p class="fmstory">'+q.story+'</p>'
+ +'<div class="fmfacts"><div><span>'+q.cl+'</span><b>'+q.n+'</b></div><div><span>'+q.vl+'</span><b>'+FMmoney(q.tot)+'</b></div></div>'
+ +'<p class="fmdef">Let <em class="va">x</em> = the number of '+A.wh+' and <em class="vb">y</em> = the number of '+B.wh+'.</p>';
+ if(ex){
+  S+='<div class="fmchips"><span class="fmchip">'+A.wh+': <b>'+FMnum(A.v)+'<i>x</i></b> dollars</span>'
+   +'<span class="fmchip">'+B.wh+': <b>'+FMnum(B.v)+'<i>y</i></b> dollars</span></div>'
+   +'<div class="fmsys"><div><b>Count constraint:</b> &nbsp;<i>x</i> + <i>y</i> = '+q.n+'</div>'
+   +'<div><b>Value constraint:</b> &nbsp;'+FMnum(A.v)+'<i>x</i> + '+FMnum(B.v)+'<i>y</i> = '+FMnum(q.tot)+'</div></div>'
+   +'<p class="fmwhy">'+q.note+' <b>Together they give '+FMnum(s.x)+' '+A.wh+' and '+FMnum(s.y)+' '+B.wh+'.</b></p>';
+ }else{
+  S+='<p class="fmlbl">Fill in the two constraints</p>'
+   +'<div class="fmrow"><span class="rl">Count</span>'
+   +'<input type="text" inputmode="decimal" class="c0" aria-label="coefficient of x in the count constraint"><i class="vx">x</i> +'
+   +'<input type="text" inputmode="decimal" class="c1" aria-label="coefficient of y in the count constraint"><i class="vy">y</i> ='
+   +'<input type="text" inputmode="decimal" class="c2" aria-label="total for the count constraint"></div>'
+   +'<div class="fmrow"><span class="rl">Value</span>'
+   +'<input type="text" inputmode="decimal" class="v0" aria-label="coefficient of x in the value constraint"><i class="vx">x</i> +'
+   +'<input type="text" inputmode="decimal" class="v1" aria-label="coefficient of y in the value constraint"><i class="vy">y</i> ='
+   +'<input type="text" inputmode="decimal" class="v2" aria-label="total for the value constraint"></div>'
+   +'<div class="fmact"><button type="button" class="ck fmck">Check</button><span class="fb fmfb" aria-live="polite"></span></div>'
+   +'<details class="fmdd"><summary>Hint</summary><div class="fmbody">'+q.hint+'</div></details>';
+ if(q.solve){
+  var sp=FMsteps(q);
+  S+='<p class="fmlbl">Then solve it</p>'
+   +'<div class="prsolve"><label class="la">x =&nbsp;<input type="text" inputmode="decimal" class="prx" autocomplete="off" aria-label="x"></label>'
+   +'<label class="lb">y =&nbsp;<input type="text" inputmode="decimal" class="pry" autocomplete="off" aria-label="y"></label>'
+   +'<button type="button" class="ck prck">Check</button><span class="fb prfb" aria-live="polite"></span></div>'
+   +'<details class="fmdd"><summary>Show the steps</summary><div class="fmbody"><ol class="fmol">';
+  for(var z=0;z<sp.length;z++)S+='<li>'+sp[z]+'</li>';
+  S+='</ol></div></details></div>';
+  return S;}
+ S+='<details class="fmdd"><summary>Answer</summary><div class="fmbody">'
+   +'<div class="fmsys"><div><i>x</i> + <i>y</i> = '+q.n+'</div><div>'+FMnum(A.v)+'<i>x</i> + '+FMnum(B.v)+'<i>y</i> = '+FMnum(q.tot)+'</div></div>'
+   +'<p class="fmwhy">The first line counts the things; the second adds up what they are worth. Solving gives <b>'+FMnum(s.x)+' '+A.wh+' and '+FMnum(s.y)+' '+B.wh+'</b> &mdash; check: '
+   +FMnum(s.x)+' + '+FMnum(s.y)+' = '+q.n+' and '+FMnum(A.v)+'('+FMnum(s.x)+') + '+FMnum(B.v)+'('+FMnum(s.y)+') = '+FMmoney(q.tot)+'.</p>'
+   +'</div></details>';
+ }
+ return S+'</div>';}
+
+/* an FM question described in PR terms, so the worked steps come from one place */
+function FMtoPR(q){return {kind:"money", n:q.n, tot:q.tot,
+ a:{nm:q.a.nm, pr:q.a.v, wh:q.a.wh}, b:{nm:q.b.nm, pr:q.b.v, wh:q.b.wh}};}
+function FMsteps(q){return PRsteps(FMtoPR(q));}
+function FMwireSolve(card,q,store,key){
+ if(!card)return;
+ var xi=card.querySelector(".prx"),yi=card.querySelector(".pry"),fb=card.querySelector(".prfb");
+ if(!xi)return;
+ var sol=FMsolve(q);
+ if(store[key])
+  {xi.value=store[key][0]||"";yi.value=store[key][1]||"";}
+ function check(){
+  var vx=parseNum(xi.value),vy=parseNum(yi.value);
+  if(isNaN(vx)||isNaN(vy)){fb.textContent="Fill in both.";fb.className="fb prfb no";return;}
+  store[key]=[xi.value,yi.value];save();
+  var okx=Math.abs(vx-sol.x)<1e-6,oky=Math.abs(vy-sol.y)<1e-6;
+  if(okx&&oky){fb.textContent="\u2714 Both correct";fb.className="fb prfb ok";}
+  else if(Math.abs(vx-sol.y)<1e-6&&Math.abs(vy-sol.x)<1e-6){fb.textContent="\u2715 Right pair, swapped over";fb.className="fb prfb close";}
+  else if(okx||oky){fb.textContent="\u2715 One of the two is right";fb.className="fb prfb close";}
+  else{fb.textContent="\u2715 Not yet \u2014 open the steps";fb.className="fb prfb no";}}
+ card.querySelector(".prck").addEventListener("click",check);
+ [xi,yi].forEach(function(el){el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check();}});});
+ if(store[key])check();}
+
+function a1Forming(){
+ var main=document.querySelector("main"),nav=document.querySelector("nav.tabs");
+ if(!main||!nav||document.getElementById("a10"))return;
+ var st=document.createElement("style");st.textContent=FMCSS;document.head.appendChild(st);
+ var sec=document.createElement("section");sec.className="act";sec.id="a10";
+ sec.setAttribute("aria-label","Form the system");
+ var LIST=FMQ.filter(function(q){return !q.ex;});
+ var cards=LIST.map(function(q,i){return FMcard(q,i,i+1);}).join("");
+ sec.innerHTML='<div class="ahead"><div><h2>Form the system</h2></div></div>'
+  +'<div class="fmwrap">'+cards+'</div>';
+ var a0=document.getElementById("a0");
+ if(a0&&a0.nextSibling)main.insertBefore(sec,a0.nextSibling);else main.appendChild(sec);
+ var b=document.createElement("button");b.type="button";b.setAttribute("data-i","10");b.innerHTML="Form the system";
+ b.addEventListener("click",function(){showSection(10);});
+ var after=nav.querySelector('button[data-i="0"]');
+ if(after&&after.nextSibling)nav.insertBefore(b,after.nextSibling);else nav.appendChild(b);
+ unlocked[10]=true;
+
+ var F=ST.misc.fm;if(!F||!F.v)F=ST.misc.fm={v:{}};
+ LIST.forEach(function(q,i){FMwire(document.getElementById("fmq"+i),q,F.v,i);});}
+
+function FMwire(card,q,store,key){
+ if(!card)return;
+ var cl=["c0","c1","c2","v0","v1","v2"];
+ var ins=cl.map(function(c){return card.querySelector("."+c);});
+ var fb=card.querySelector(".fmfb");
+ if(store[key])ins.forEach(function(el,k){if(store[key][k]!=null)el.value=store[key][k];});
+ function check(){
+  var raw=ins.map(function(el){return el.value;}),val=raw.map(function(t){return parseNum(t);});
+  store[key]=raw;save();
+  if(val.some(isNaN)){fb.textContent="Fill in all six boxes.";fb.className="fb fmfb no";
+   ins.forEach(function(el,k){el.classList.remove("ok","bad");if(isNaN(val[k]))el.classList.add("bad");});return false;}
+  var okC=FMprop(val.slice(0,3),[1,1,q.n]),okV=FMprop(val.slice(3,6),[q.a.v,q.b.v,q.tot]);
+  ins.forEach(function(el,k){el.classList.remove("ok","bad");el.classList.add((k<3?okC:okV)?"ok":"bad");});
+  if(okC&&okV){fb.textContent="\u2714 Both constraints are right";fb.className="fb fmfb ok";}
+  else if(okC){fb.textContent="\u2715 Count is right \u2014 the value row is not yet";fb.className="fb fmfb no";}
+  else if(okV){fb.textContent="\u2715 Value is right \u2014 check the count row";fb.className="fb fmfb no";}
+  else{fb.textContent="\u2715 Not yet \u2014 open the hint";fb.className="fb fmfb no";}
+  card.classList.toggle("done",okC&&okV);return okC&&okV;}
+ card.querySelector(".fmck").addEventListener("click",check);
+ ins.forEach(function(el){el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check();}});});
+ if(store[key])check();
+ return check;}
+
+window.addEventListener("DOMContentLoaded",function(){
+ try{a1Forming();}catch(e){if(window.console)console.error("forming tab failed",e);}});
+
+/* ===== Fluency set: picture systems in the ticket-booth style + Balance Lab moved later ===== */
+function PRicon(k,c){
+ var s='',i,a;
+ if(k==="ticket")s='<path d="M6 16h44v7a4.5 4.5 0 0 0 0 9v8H6v-8a4.5 4.5 0 0 0 0-9z" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/>'
+  +'<path d="M30 17v4M30 25v4M30 33v4M30 41v3" stroke="'+c+'" stroke-width="2" stroke-dasharray="3 3"/>'
+  +'<circle cx="17" cy="30" r="4.5" fill="'+c+'"/>';
+ else if(k==="pizza")s='<path d="M28 7 47 45a42 42 0 0 1-38 0z" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/>'
+  +'<circle cx="24" cy="29" r="3.2" fill="'+c+'"/><circle cx="34" cy="34" r="3.2" fill="'+c+'"/><circle cx="27" cy="40" r="3" fill="'+c+'"/>';
+ else if(k==="cup")s='<path d="M15 18h26l-3.5 30h-19z" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/>'
+  +'<rect x="11" y="11" width="34" height="7.5" rx="3.5" fill="'+c+'"/><path d="M35 11 31 44" stroke="'+c+'" stroke-width="2.5"/>';
+ else if(k==="cookie")s='<circle cx="28" cy="29" r="19" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5"/>'
+  +'<circle cx="22" cy="24" r="2.7" fill="'+c+'"/><circle cx="34" cy="26" r="2.7" fill="'+c+'"/><circle cx="25" cy="36" r="2.7" fill="'+c+'"/><circle cx="35" cy="36" r="2.2" fill="'+c+'"/>';
+ else if(k==="brownie")s='<rect x="9" y="15" width="38" height="29" rx="4" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5"/>'
+  +'<path d="M9 25h38" stroke="'+c+'" stroke-width="2.5"/><circle cx="20" cy="34" r="2.5" fill="'+c+'"/><circle cx="34" cy="37" r="2.5" fill="'+c+'"/>';
+ else if(k==="bus")s='<rect x="5" y="13" width="46" height="26" rx="5" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5"/>'
+  +'<rect x="10" y="18" width="10" height="9" rx="2" fill="'+c+'"/><rect x="23" y="18" width="10" height="9" rx="2" fill="'+c+'"/><rect x="36" y="18" width="10" height="9" rx="2" fill="'+c+'"/>'
+  +'<circle cx="16" cy="43" r="5" fill="#fff" stroke="'+c+'" stroke-width="2.5"/><circle cx="41" cy="43" r="5" fill="#fff" stroke="'+c+'" stroke-width="2.5"/>';
+ else if(k==="van")s='<path d="M9 23h21l9 8h8v9H9z" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/>'
+  +'<rect x="13" y="26" width="9" height="6.5" rx="2" fill="'+c+'"/>'
+  +'<circle cx="19" cy="42" r="4.6" fill="#fff" stroke="'+c+'" stroke-width="2.5"/><circle cx="40" cy="42" r="4.6" fill="#fff" stroke="'+c+'" stroke-width="2.5"/>';
+ else if(k==="band"){s='<circle cx="28" cy="29" r="15" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-opacity=".45"/>';
+  for(i=0;i<8;i++){a=i*Math.PI/4;s+='<circle cx="'+(28+15*Math.cos(a)).toFixed(1)+'" cy="'+(29+15*Math.sin(a)).toFixed(1)+'" r="4.2" fill="'+c+'" fill-opacity=".9"/>';}}
+ else if(k==="star")s='<path d="M28 9l5.6 11.9 12.9 1.8-9.4 9.4 2.3 13.1L28 38.9 16.6 45.2l2.3-13.1-9.4-9.4 12.9-1.8z" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/>';
+ else s='<circle cx="28" cy="29" r="18" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5"/>';
+ return '<svg viewBox="0 0 56 56" aria-hidden="true">'+s+'</svg>';}
+
+var PRA="#0b5fc4", PRB="#c2410c";
+function PRm(v){return (Math.round(v*100)%100===0)?("$"+v.toFixed(0)):("$"+v.toFixed(2));}
+function PRn(v){var neg=v<0,a=Math.abs(v);
+ return (neg?"&minus;":"")+((Math.round(a*100)%100===0)?String(a.toFixed(0)):String(a.toFixed(2)).replace(/0$/,""));}
+function PRcoef(v){return v===1?"":v===-1?"&minus;":PRn(v);}
+function PRdec(q){if(q.kind==="seats")return 0;
+ return (Math.round(q.a.pr*100)%100||Math.round(q.b.pr*100)%100||Math.round(q.tot*100)%100)?2:0;}
+function PRmq(q,v){return q.kind==="seats"?PRn(v):("$"+v.toFixed(PRdec(q)));}
+
+var PRQ=[
+ {t:"Movie night", tag:"whole numbers",
+  a:{ic:"ticket", nm:"Adult ticket", pr:9,  wh:"adult tickets"},
+  b:{ic:"ticket", nm:"Child ticket", pr:5,  wh:"child tickets"},
+  n:12, tot:88, cl:"Tickets sold", vl:"Money taken in", kind:"money",
+  story:"The box office sold <b>12 tickets</b> in all and took in <b>$88</b>."},
+ {t:"Pizza lunch", tag:"whole numbers",
+  a:{ic:"pizza", nm:"Slice of pizza", pr:3, wh:"slices"},
+  b:{ic:"cup",   nm:"Drink",          pr:2, wh:"drinks"},
+  n:15, tot:38, cl:"Items bought", vl:"Money spent", kind:"money",
+  story:"A class bought <b>15 items</b> altogether and spent <b>$38</b>."},
+ {t:"Bake sale", tag:"decimals",
+  a:{ic:"brownie", nm:"Brownie", pr:2.5, wh:"brownies"},
+  b:{ic:"cookie",  nm:"Cookie",  pr:1.5, wh:"cookies"},
+  n:20, tot:41, cl:"Treats sold", vl:"Money raised", kind:"money",
+  story:"The bake sale sold <b>20 treats</b> and raised <b>$41.00</b>."},
+ {t:"Field trip", tag:"whole numbers",
+  a:{ic:"bus", nm:"Bus", pr:40, wh:"buses", unit:"seats"},
+  b:{ic:"van", nm:"Van", pr:12, wh:"vans",  unit:"seats"},
+  n:8, tot:236, cl:"Vehicles", vl:"Students carried", kind:"seats",
+  story:"<b>8 vehicles</b> carried all <b>236 students</b>, with every seat filled."},
+ {t:"Craft fair", tag:"decimals",
+  a:{ic:"band", nm:"Large bracelet", pr:7,   wh:"large bracelets"},
+  b:{ic:"band", nm:"Small bracelet", pr:4.5, wh:"small bracelets"},
+  n:15, tot:87.5, cl:"Bracelets sold", vl:"Money raised", kind:"money",
+  story:"The stall sold <b>15 bracelets</b> and raised <b>$87.50</b>."}
+];
+var PRQ6={t:"Carnival", tag:"challenge",
+  a:{ic:"star",   nm:"Ride ticket", pr:2, wh:"ride tickets"},
+  b:{ic:"ticket", nm:"Game ticket", pr:3, wh:"game tickets"},
+  tot:60, diff:5, kind:"rel",
+  story:"Maya bought <b>5 more ride tickets than game tickets</b> and spent <b>$60</b>."};
+
+function PRsolve(q){
+ if(q.kind==="rel"){var y=(q.tot-q.a.pr*q.diff)/(q.a.pr+q.b.pr);return {x:y+q.diff,y:y};}
+ var x=(q.tot-q.b.pr*q.n)/(q.a.pr-q.b.pr);return {x:x,y:q.n-x};}
+
+function PRsys(q){
+ if(q.kind==="rel")return '<i>x</i> = <i>y</i> + '+q.diff+' &nbsp;and&nbsp; '+PRn(q.a.pr)+'<i>x</i> + '+PRn(q.b.pr)+'<i>y</i> = '+PRn(q.tot);
+ return '<i>x</i> + <i>y</i> = '+q.n+' &nbsp;and&nbsp; '+PRn(q.a.pr)+'<i>x</i> + '+PRn(q.b.pr)+'<i>y</i> = '+PRn(q.tot);}
+function PRopts(q){
+ var A=PRn(q.a.pr),B=PRn(q.b.pr),T=PRn(q.tot);
+ if(q.kind==="rel")return [
+  '<i>x</i> = <i>y</i> + '+q.diff+' &nbsp;and&nbsp; '+A+'<i>x</i> + '+B+'<i>y</i> = '+T,
+  '<i>y</i> = <i>x</i> + '+q.diff+' &nbsp;and&nbsp; '+A+'<i>x</i> + '+B+'<i>y</i> = '+T,
+  '<i>x</i> + <i>y</i> = '+q.diff+' &nbsp;and&nbsp; '+A+'<i>x</i> + '+B+'<i>y</i> = '+T,
+  '<i>x</i> = <i>y</i> + '+q.diff+' &nbsp;and&nbsp; '+A+' + '+B+' = '+T];
+ return [
+  '<i>x</i> + <i>y</i> = '+q.n+' &nbsp;and&nbsp; '+A+'<i>x</i> + '+B+'<i>y</i> = '+T,
+  '<i>x</i> + <i>y</i> = '+T+' &nbsp;and&nbsp; '+A+'<i>x</i> + '+B+'<i>y</i> = '+q.n,
+  '<i>x</i> + <i>y</i> = '+q.n+' &nbsp;and&nbsp; '+A+' + '+B+' = '+T,
+  '<i>x</i> + <i>y</i> = '+q.n+' &nbsp;and&nbsp; '+PRn(q.a.pr+q.b.pr)+'<i>xy</i> = '+T];}
+var PRWHY=["","Both totals are in the wrong places: 12 of something counts <i>things</i>, and the big number counts <i>money</i>.",
+ "The second line never says <i>how many</i> of each &mdash; it just adds the two prices once.",
+ "Prices cannot be added together and the letters cannot be multiplied: each kind is counted separately."];
+
+function PRsteps(q){
+ var s=PRsolve(q),A=q.a.pr,B=q.b.pr,o=[],f=function(v){return PRmq(q,v);};
+ o.push("Name the unknowns. Let <span class=\"m\"><i>x</i></span> = the number of "+q.a.wh+" and <span class=\"m\"><i>y</i></span> = the number of "+q.b.wh+".");
+ if(q.kind==="rel"){
+  o.push("<b>The comparing fact.</b> There are "+q.diff+" more "+q.a.wh+" than "+q.b.wh+", so <span class=\"m\"><i>x</i> = <i>y</i> + "+q.diff+"</span>.");
+  o.push("<b>The value fact.</b> One "+q.a.nm.toLowerCase()+" is "+PRmq(q,A)+", so "+q.a.wh+" come to <span class=\"m\">"+PRn(A)+"<i>x</i></span>; one "+q.b.nm.toLowerCase()+" is "+PRmq(q,B)+", so <span class=\"m\">"+PRn(B)+"<i>y</i></span>. Together: <span class=\"m\">"+PRn(A)+"<i>x</i> + "+PRn(B)+"<i>y</i> = "+PRn(q.tot)+"</span>.");
+  o.push("<b>Substitute.</b> The first line already says what <span class=\"m\"><i>x</i></span> is, so put <span class=\"m\"><i>y</i> + "+q.diff+"</span> in its place: <span class=\"m\">"+PRn(A)+"(<i>y</i> + "+q.diff+") + "+PRn(B)+"<i>y</i> = "+PRn(q.tot)+"</span>.");
+  o.push("<b>Expand and collect.</b> <span class=\"m\">"+PRn(A)+"<i>y</i> + "+PRn(A*q.diff)+" + "+PRn(B)+"<i>y</i> = "+PRn(q.tot)+"</span>, so <span class=\"m\">"+PRn(A+B)+"<i>y</i> = "+PRn(q.tot-A*q.diff)+"</span>.");
+  o.push("<b>Divide.</b> <span class=\"m\">"+PRcoef(A+B)+"<i>y</i> = "+PRn(q.tot-A*q.diff)+"</span>, so <span class=\"m\"><i>y</i> = "+PRn(s.y)+"</span> "+q.b.wh+".");
+  o.push("<b>Back to the first line.</b> <span class=\"m\"><i>x</i> = "+PRn(s.y)+" + "+q.diff+" = "+PRn(s.x)+"</span> "+q.a.wh+".");
+  o.push("<b>Check both facts.</b> "+PRn(s.x)+" is "+q.diff+" more than "+PRn(s.y)+" &#10004; &nbsp; and &nbsp; "+PRn(A)+"("+PRn(s.x)+") + "+PRn(B)+"("+PRn(s.y)+") = "+f(A*s.x)+" + "+f(B*s.y)+" = "+f(q.tot)+" &#10004;");
+  return o;}
+ o.push("<b>The count fact.</b> Every one of them is either a "+q.a.nm.toLowerCase()+" or a "+q.b.nm.toLowerCase()+", so <span class=\"m\"><i>x</i> + <i>y</i> = "+q.n+"</span>.");
+ o.push("<b>The "+(q.kind==="seats"?"seats":"value")+" fact.</b> "+(q.kind==="seats"
+   ? "Each "+q.a.nm.toLowerCase()+" carries "+A+", so "+q.a.wh+" carry <span class=\"m\">"+A+"<i>x</i></span>; each "+q.b.nm.toLowerCase()+" carries "+B+". Together: <span class=\"m\">"+A+"<i>x</i> + "+B+"<i>y</i> = "+q.tot+"</span>."
+   : "One "+q.a.nm.toLowerCase()+" is "+PRmq(q,A)+", so <span class=\"m\"><i>x</i></span> of them come to <span class=\"m\">"+PRn(A)+"<i>x</i></span>; one "+q.b.nm.toLowerCase()+" is "+PRmq(q,B)+", so <span class=\"m\">"+PRn(B)+"<i>y</i></span>. Together: <span class=\"m\">"+PRn(A)+"<i>x</i> + "+PRn(B)+"<i>y</i> = "+PRn(q.tot)+"</span>."));
+ o.push("<b>Use the easy line.</b> Rearranging the count fact gives <span class=\"m\"><i>y</i> = "+q.n+" &minus; <i>x</i></span>.");
+ o.push("<b>Substitute.</b> Put that in place of <span class=\"m\"><i>y</i></span>: <span class=\"m\">"+PRn(A)+"<i>x</i> + "+PRn(B)+"("+q.n+" &minus; <i>x</i>) = "+PRn(q.tot)+"</span>.");
+ o.push("<b>Expand.</b> <span class=\"m\">"+PRn(A)+"<i>x</i> + "+PRn(B*q.n)+" &minus; "+PRn(B)+"<i>x</i> = "+PRn(q.tot)+"</span>.");
+ o.push("<b>Collect the </b><span class=\"m\"><i>x</i></span><b>s.</b> <span class=\"m\">"+PRcoef(A-B)+"<i>x</i> = "+PRn(q.tot)+" &minus; "+PRn(B*q.n)+" = "+PRn(q.tot-B*q.n)+"</span>"+((A-B)===1?".":", so <span class=\"m\"><i>x</i> = "+PRn(s.x)+"</span>."));
+ o.push("<b>Back-substitute.</b> <span class=\"m\"><i>y</i> = "+q.n+" &minus; "+PRn(s.x)+" = "+PRn(s.y)+"</span>.");
+ o.push("<b>Check both facts.</b> "+PRn(s.x)+" + "+PRn(s.y)+" = "+q.n+" &#10004; &nbsp; and &nbsp; "+PRn(A)+"("+PRn(s.x)+") + "+PRn(B)+"("+PRn(s.y)+") = "+f(A*s.x)+" + "+f(B*s.y)+" = "+f(q.tot)+" &#10004;");
+ return o;}
+
+var PRCSS=".prwrap{margin:22px 0 4px;border-top:2px solid #dfe2e8;padding-top:16px}"
++".prhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}"
++".prhead h3{font-size:24px}"
++".prscore{font:600 13px/1 Inter,system-ui,sans-serif;color:#4a5160;border:1px solid #dfe2e8;border-radius:999px;padding:6px 12px;white-space:nowrap}"
++".prlist{display:grid;gap:16px;margin-top:12px}"
++".prq{background:#fff;border:1px solid #dfe2e8;border-radius:14px;padding:14px 16px}"
++".prq.done{border-color:#bfe6d6;background:#fbfffd}"
++".prtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}"
++".prnum{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#1c1f26;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;flex:none}"
++".prtop h4{font-size:20px;margin:0}"
++".prtag{font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 9px;background:#eceef2;color:#4a5160}"
++".prtag.decimals{background:#fdf0e7;color:#c2410c}.prtag.challenge{background:#f3ecfb;color:#7b3fae}"
++".prpic{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:6px 0 10px}"
++".pritem{flex:1 1 200px;display:flex;align-items:center;gap:11px;border:1px solid #dfe2e8;border-radius:12px;padding:9px 12px;background:#fcfdff}"
++".pritem svg{width:52px;height:52px;flex:none}"
++".pritem .prnm{display:block;font-weight:700;font-size:15.5px}"
++".pritem .prpr{display:block;font-size:14px;color:#4a5160}"
++".pritem .prv{margin-left:auto;font:italic 700 26px/1 'STIX Two Text',Georgia,serif;flex:none}"
++".pritem.pa{border-color:#bcd4f2}.pritem.pa .prv{color:#0b5fc4}"
++".pritem.pb{border-color:#f3cdb4}.pritem.pb .prv{color:#c2410c}"
++".prplus{align-self:center;font:700 24px/1 'STIX Two Text',Georgia,serif;color:#8a93a2;flex:none}"
++".prfacts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}"
++".prfacts div{flex:1 1 150px;background:#f5f6f8;border:1px solid #dfe2e8;border-radius:10px;padding:7px 12px}"
++".prfacts span{display:block;font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#4a5160}"
++".prfacts b{font:700 21px/1.2 'STIX Two Text',Georgia,serif}"
++".prstory{margin:0 0 8px;font-size:16px}"
++".prlet{background:#f3f7fe;border:1px solid #cfe0f7;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:15.5px}"
++".prlet .va{color:#0b5fc4;font-weight:700}.prlet .vb{color:#c2410c;font-weight:700}"
++".prstep{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#4a5160;margin:10px 0 6px}"
++".prsys{display:grid;gap:7px}"
++".prsys .opt{font-family:'STIX Two Text',Georgia,serif;font-size:17px}"
++".prsolve{display:flex;gap:10px;align-items:center;flex-wrap:wrap}"
++".prsolve label{font:italic 700 20px/1 'STIX Two Text',Georgia,serif;display:flex;align-items:center;gap:7px}"
++".prsolve label.la{color:#0b5fc4}.prsolve label.lb{color:#c2410c}"
++".prsolve input{width:96px;border:1px solid #dfe2e8;border-radius:8px;padding:8px 10px;font:400 16px/1 Inter,system-ui,sans-serif;color:#15181f}"
++".prsteps{margin:10px 0 0;border:1px solid #dfe2e8;border-radius:10px;padding:0 12px;background:#fcfcfd}"
++".prsteps>summary{cursor:pointer;font:600 15px/1.4 Inter,system-ui,sans-serif;padding:10px 2px;list-style:none;display:flex;align-items:center;gap:9px}"
++".prsteps>summary::-webkit-details-marker{display:none}"
++".prsteps>summary::before{content:'\\25B8';color:#7b3fae;font-size:14px;display:inline-block;transition:transform .18s}"
++".prsteps[open]>summary::before{transform:rotate(90deg)}"
++".prsteps ol{margin:0 0 12px;padding-left:22px;display:grid;gap:8px;font-size:15.5px}"
++".prsteps li{padding-left:3px}"
++".prwhy{margin-top:7px;background:#fdeeec;border:1px solid #f5c9c2;border-left:3px solid #b42318;border-radius:8px;padding:7px 11px;font-size:15px}"
++"@media(max-width:820px){.prplus{display:none}.prsolve input{width:80px}}"
++"@media print{.prsteps{break-inside:avoid}.prsteps[open]>summary::before{transform:none}}";
+
+function PRcard(q,i){
+ var A=q.a,B=q.b,opts=PRopts(q),rel=(q.kind==="rel");
+ var s='<div class="prq" id="prq'+i+'" data-i="'+i+'">'
+ +'<div class="prtop"><span class="prnum">'+(i+1)+'</span><h4>'+q.t+'</h4><span class="prtag '+q.tag.replace(/\s/g,"")+'">'+q.tag+'</span></div>'
+ +'<div class="prpic">'
+ +'<div class="pritem pa">'+PRicon(A.ic,PRA)+'<span><span class="prnm">'+A.nm+'</span><span class="prpr">'+(q.kind==="seats"?(A.pr+" seats"):(PRmq(q,A.pr)+" each"))+'</span></span><span class="prv">x</span></div>'
+ +'<div class="prplus">+</div>'
+ +'<div class="pritem pb">'+PRicon(B.ic,PRB)+'<span><span class="prnm">'+B.nm+'</span><span class="prpr">'+(q.kind==="seats"?(B.pr+" seats"):(PRmq(q,B.pr)+" each"))+'</span></span><span class="prv">y</span></div>'
+ +'</div>'
+ +'<p class="prstory">'+q.story+'</p>';
+ if(!rel)s+='<div class="prfacts"><div><span>'+q.cl+'</span><b>'+q.n+'</b></div><div><span>'+q.vl+'</span><b>'+(q.kind==="seats"?q.tot:PRmq(q,q.tot))+'</b></div></div>';
+ else s+='<div class="prfacts"><div><span>More ride than game</span><b>'+q.diff+'</b></div><div><span>Money spent</span><b>'+PRmq(q,q.tot)+'</b></div></div>';
+ s+='<p class="prlet">Let <em class="va">x</em> = the number of '+A.wh+' and <em class="vb">y</em> = the number of '+B.wh+'.</p>'
+ +'<p class="prstep">Step 1 &mdash; which system matches the picture?</p><div class="opts prsys">';
+ for(var k=0;k<opts.length;k++)s+='<button type="button" class="opt" data-k="'+k+'">('+(k+1)+') <span class="m">'+opts[k]+'</span></button>';
+ s+='</div><div class="prwhy" hidden></div>'
+ +'<p class="prstep">Step 2 &mdash; solve it</p>'
+ +'<div class="prsolve"><label class="la">x =&nbsp;<input type="text" inputmode="decimal" class="prx" autocomplete="off" aria-label="x, the number of '+A.wh+'"></label>'
+ +'<label class="lb">y =&nbsp;<input type="text" inputmode="decimal" class="pry" autocomplete="off" aria-label="y, the number of '+B.wh+'"></label>'
+ +'<button type="button" class="ck prck">Check</button><span class="fb prfb" aria-live="polite"></span></div>'
+ +'<details class="prsteps"><summary>Show the steps</summary><ol>';
+ var st=PRsteps(q);for(var j=0;j<st.length;j++)s+='<li>'+st[j]+'</li>';
+ s+='</ol></details></div>';
+ return s;}
+
+function a1Practice(){
+ var host=document.getElementById("a4");if(!host||document.getElementById("prList"))return;
+ var ALL=PRQ.concat([PRQ6]);
+ var st=document.createElement("style");st.textContent=PRCSS;document.head.appendChild(st);
+ var wrap=document.createElement("div");wrap.className="prwrap";
+ wrap.innerHTML='<div class="prhead"><h3>Fluency set &middot; build the system</h3><span class="prscore" id="prScore"></span></div>'
+  +'<p class="aside">Six more in the style of the Ticket Booth. Pick the system that matches the picture, then solve it. Every one has a full worked solution underneath if you get stuck.</p>'
+  +'<div class="prlist" id="prList"></div>'
+  +'<div class="tn">Colour is doing work here: the blue item is always <i>x</i> and the orange one is always <i>y</i>, in the picture and in the equations. Questions 3 and 5 are the first with decimal prices &mdash; the method does not change, and that is the point worth saying out loud. Question 6 swaps the count fact for a comparing fact, like step 9 of the warm-up.</div>';
+ host.appendChild(wrap);
+ document.getElementById("prList").innerHTML=ALL.map(PRcard).join("");
+ var P=ST.misc.pr;if(!P||!P.mc)P=ST.misc.pr={mc:{},x:{},y:{}};
+ function score(){
+  var n=0;ALL.forEach(function(q,i){
+   var sol=PRsolve(q);
+   if(P.mc[i]===0&&P.x[i]!=null&&Math.abs(parseNum(String(P.x[i]))-sol.x)<1e-6&&Math.abs(parseNum(String(P.y[i]))-sol.y)<1e-6)n++;});
+  document.getElementById("prScore").textContent=n+" of "+ALL.length+" fully correct";}
+ ALL.forEach(function(q,i){PRwire(document.getElementById("prq"+i),q,P,i,score);});
+ score();}
+
+function PRwire(card,q,P,i,after){
+ if(!card)return;
+ var sol=PRsolve(q),opts=$$(".prsys .opt",card),why=card.querySelector(".prwhy");
+ after=after||function(){};
+ function markMC(k){
+  opts.forEach(function(b,j){b.classList.remove("right","wrong");
+   if(j===k&&k!==0)b.classList.add("wrong");
+   if(j===0&&k!=null)b.classList.add("right");});
+  if(k!==0&&PRWHY[k]){why.hidden=false;why.innerHTML="<b>Not that one.</b> "+PRWHY[k];}else{why.hidden=true;}
+  opts.forEach(function(b){b.disabled=true;});}
+ if(P.mc[i]!=null)markMC(P.mc[i]);
+ opts.forEach(function(b,k){b.addEventListener("click",function(){
+   if(P.mc[i]!=null)return;P.mc[i]=k;save();markMC(k);after();
+   card.classList.toggle("done",k===0&&card.querySelector(".prfb").classList.contains("ok"));});});
+ var xi=card.querySelector(".prx"),yi=card.querySelector(".pry"),fb=card.querySelector(".prfb");
+ if(P.x[i]!=null)xi.value=P.x[i];if(P.y[i]!=null)yi.value=P.y[i];
+ function check(){
+  var vx=parseNum(xi.value),vy=parseNum(yi.value);
+  if(isNaN(vx)||isNaN(vy)){fb.textContent="Fill in both.";fb.className="fb prfb no";return;}
+  P.x[i]=xi.value;P.y[i]=yi.value;save();
+  var okx=Math.abs(vx-sol.x)<1e-6,oky=Math.abs(vy-sol.y)<1e-6;
+  if(okx&&oky){fb.textContent="\u2714 Both correct";fb.className="fb prfb ok";}
+  else if(okx||oky){fb.textContent="\u2715 One of the two is right \u2014 check the other";fb.className="fb prfb close";}
+  else if(Math.abs(vx-sol.y)<1e-6&&Math.abs(vy-sol.x)<1e-6){fb.textContent="\u2715 Right pair, swapped over";fb.className="fb prfb close";}
+  else{fb.textContent="\u2715 Not yet \u2014 open the steps";fb.className="fb prfb no";}
+  card.classList.toggle("done",okx&&oky&&P.mc[i]===0);after();}
+ card.querySelector(".prck").addEventListener("click",check);
+ [xi,yi].forEach(function(el){el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check();}});});
+ if(P.x[i]!=null&&P.y[i]!=null)check();}
+
+function moveBalanceLate(){
+ var nav=document.querySelector("nav.tabs"),main=document.querySelector("main");
+ if(!nav||!main)return;
+ var btn=nav.querySelector('button[data-i="2"]'),after=nav.querySelector('button[data-i="5"]');
+ if(btn&&after&&after.nextSibling!==btn)nav.insertBefore(btn,after.nextSibling);
+ var sec=document.getElementById("a2"),a5=document.getElementById("a5");
+ if(sec&&a5&&a5.nextSibling!==sec)main.insertBefore(sec,a5.nextSibling);}
+
+window.addEventListener("DOMContentLoaded",function(){
+ try{a1Practice();}catch(e){if(window.console)console.error("practice set failed",e);}
+ try{moveBalanceLate();}catch(e){if(window.console)console.error("balance move failed",e);}});
+
+
+var TEACHER=false, KEY="a1-money-systems-student-v1";
+var ST={inputs:{},codes:[],checks:{},graphs:{},misc:{}};
+function load(){try{var r=localStorage.getItem(KEY);if(r)ST=JSON.parse(r)||ST;}catch(e){}
+ ["inputs","checks","graphs","misc"].forEach(function(k){if(!ST[k])ST[k]={};});}
+var NOSAVE=false;
+function saveNow(){if(NOSAVE)return;try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+function save(){clearTimeout(save._t);save._t=setTimeout(saveNow,150);}
+window.addEventListener("pagehide",saveNow);
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function parseNum(s){s=(s||"").replace(/[,\s$%]/g,"").replace(/\u2212/g,"-");
+ var m=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m)return parseFloat(m[1])/parseFloat(m[2]);
+ var v=parseFloat(s);return isNaN(v)?NaN:v;}
+function toast(){}
+function pick(name){for(var i=0;i<FMQ.length;i++)if(FMQ[i].t===name)return JSON.parse(JSON.stringify(FMQ[i]));
+ throw new Error("no question named "+name);}
+function build(){
+ load();
+ var st=document.createElement("style");st.textContent=WLCSS+FMCSS+PRCSS;document.head.appendChild(st);
+
+ var q1=pick("The wallet, written as a system");
+ delete q1.ex; q1.t="The wallet"; q1.tag="";
+ q1.hint="One $20 bill is worth 20 dollars, so <span class='m'><i>x</i></span> of them are worth <span class='m'>20<i>x</i></span> dollars. The other constraint only counts bills, so nothing multiplies the letters there.";
+ var q2=pick("Pocket change"), q3=pick("Concert tickets");
+ var QS=[q1,q2,q3];
+ QS.forEach(function(q){q.solve=1;q.tag="";});
+
+ document.getElementById("wlHost").innerHTML=WLHTML;
+ a1Money();
+ document.getElementById("qs").innerHTML=QS.map(function(q,i){return FMcard(q,i,i+1);}).join("");
+ var F=ST.misc.fm3;if(!F||!F.c)F=ST.misc.fm3={c:{},s:{}};
+ QS.forEach(function(q,i){
+  var card=document.getElementById("fmq"+i);
+  FMwire(card,q,F.c,i);
+  FMwireSolve(card,q,F.s,i);});
+
+ // remember whether a hint or the steps were opened, for the report
+ var U=ST.misc.used;if(!U)U=ST.misc.used={};
+ QS.forEach(function(q,i){
+  $$("#fmq"+i+" .fmdd").forEach(function(d){
+   var what=(d.querySelector("summary").textContent.indexOf("Hint")>=0)?"hint":"steps";
+   d.addEventListener("toggle",function(){if(d.open){U[i+"_"+what]=1;save();}});});});
+
+ function eqline(v){
+  if(!v||v.some(function(t){return String(t).trim()==="";}))return null;
+  function term(n,L){var t=String(n).trim();return (t==="1"?"":t)+L;}
+  return term(v[0],"x")+" + "+term(v[1],"y")+" = "+String(v[2]).trim();}
+ function makeReport(){
+  var name=(document.getElementById("repName").value||"").trim();
+  var now=new Date();
+  var L=[],okC=0,okS=0;
+  L.push("SYSTEMS FROM MONEY PROBLEMS - Algebra 1, 4.3");
+  L.push("Name: "+(name||"(no name typed)"));
+  L.push("Finished: "+now.toLocaleString());
+  L.push("");
+  QS.forEach(function(q,i){
+   var c=F.c[i],sv=F.s[i],sol=FMsolve(q);
+   var cv=c?c.map(parseNum):null;
+   var cOK=cv&&!cv.some(isNaN)&&FMprop(cv.slice(0,3),[1,1,q.n])&&FMprop(cv.slice(3,6),[q.a.v,q.b.v,q.tot]);
+   var sOK=sv&&Math.abs(parseNum(sv[0])-sol.x)<1e-6&&Math.abs(parseNum(sv[1])-sol.y)<1e-6;
+   if(cOK)okC++;if(sOK)okS++;
+   L.push((i+1)+". "+q.t);
+   var c1=c?eqline(c.slice(0,3)):null,c2=c?eqline(c.slice(3,6)):null;
+   L.push("   Constraints  "+((c1&&c2)?(c1+"  and  "+c2):"(not filled in)")+(c1&&c2?("   - "+(cOK?"correct":"not correct")):""));
+   L.push("   Solution     "+((sv&&sv[0]!==""&&sv[1]!=="")?("x = "+sv[0]+", y = "+sv[1]+"   - "+(sOK?"correct":"not correct")):"(not answered)"));
+   var used=[];if(U[i+"_hint"])used.push("hint");if(U[i+"_steps"])used.push("steps");
+   L.push("   Used:        "+(used.length?used.join(", "):"-"));
+   L.push("");});
+  L.push("Score: constraints "+okC+"/"+QS.length+"   solutions "+okS+"/"+QS.length);
+  var seed=name+"|"+JSON.stringify(F)+"|"+now.toDateString(),h=5381;
+  for(var k=0;k<seed.length;k++)h=((h*33)^seed.charCodeAt(k))>>>0;
+  L.push("Check code: "+h.toString(36).toUpperCase().slice(-5));
+  return L.join(String.fromCharCode(10));}
+ document.getElementById("repGo").addEventListener("click",function(){
+  var box=document.getElementById("repOut");box.hidden=false;
+  document.getElementById("repText").value=makeReport();
+  document.getElementById("repMsg").textContent="";
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});});
+ document.getElementById("repCopy").addEventListener("click",function(){
+  var t=document.getElementById("repText");t.select();t.setSelectionRange(0,99999);
+  function done(){document.getElementById("repMsg").textContent="Copied - now paste it into Google Classroom.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(t.value).then(done,function(){
+    try{document.execCommand("copy");done();}catch(e){
+     document.getElementById("repMsg").textContent="Press Ctrl+C (or Cmd+C) to copy the selected text.";}});}
+  else{try{document.execCommand("copy");done();}catch(e){
+   document.getElementById("repMsg").textContent="Press Ctrl+C (or Cmd+C) to copy the selected text.";}}});
+ document.getElementById("repPrint").addEventListener("click",function(){window.print();});
+
+ document.getElementById("reset").addEventListener("click",function(){
+  if(!window.confirm("Erase your work on this device?"))return;
+  NOSAVE=true;clearTimeout(save._t);try{localStorage.removeItem(KEY);}catch(e){}location.reload();});
+}
+window.addEventListener("DOMContentLoaded",build);
+
+</script>
+</body></html>
